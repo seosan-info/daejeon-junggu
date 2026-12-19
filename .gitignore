@@ -1,9 +1,8 @@
-raw/hira/
-raw/*.log
-build/__pycache__/
-__pycache__/
-raw/verify*.json
-raw/*_final.*
+raw/
+build/
 verify-shots/
-raw/*.py
-raw/*.png
+hira/
+__pycache__/
+*.pyc
+index.template.html
+{build,data,raw,tools}/
