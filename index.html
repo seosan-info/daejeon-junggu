@@ -2740,7 +2740,10 @@ const bandOf = t => { const h = parseInt(String(t).slice(0, 2), 10); return h < 
 const ROUTE_SET = new Set(ROUTE_NOS);
 const routeKey = no => String(no || '').replace(/[^0-9]/g, '');
 /* 네이버지도 버스: 대전 시내버스 실시간 위치(노선별 도착·차량 위치) */
-const naverBusUrl = no => 'https://map.naver.com/p/search/' + encodeURIComponent('대전 ' + no + '번 버스');
+/* 네이버지도 버스: 모바일은 버스 전용 검색(m.map.naver.com/bus/search), PC는 지도 검색으로 연결 */
+const naverBusUrl = no => (/Android|iPhone|iPad|iPod/i.test(navigator.userAgent || '')
+  ? 'https://m.map.naver.com/bus/search?query='
+  : 'https://map.naver.com/p/search/') + encodeURIComponent('대전 ' + no + '번 버스');
 function liveBtn(no, cls){
   const k = routeKey(no);
   if (!k) return '';
