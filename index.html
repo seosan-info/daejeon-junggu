@@ -4603,6 +4603,8 @@ function nstopLoad(silent){
   nsFastBoard(nodes).then(map => nodes.map(n => map[n.id] || null))
     .catch(() => Promise.all(nodes.map(n => { try { return nsStopTop3(n.id); } catch(e) { return Promise.resolve(null); } })))
     .then(list => {
+    /* 조회 중에 다른 정류장·거점을 골랐으면 이전 결과로 덮어쓰지 않고 새 선택을 다시 조회한다 */
+    if (NSTOP.groups[NSTOP.gi] !== g){ NSTOP.busy = false; nstopLoad(false); return; }
     NSTOP.dirs = nodes.map((n, i) => ({ node:n, res:list[i] || { items:[], routes:[], dirLabel:'', count:0 } }));
     nodes.forEach((n, i) => { if (list[i]) nsTopSave(n.id, list[i]); });
     NSTOP.at = nsClock();
@@ -4610,7 +4612,10 @@ function nstopLoad(silent){
     nstopPaint();
     nsFastMore(nodes);
     nsPrefetchMeta(g);
-  }).catch(() => { NSTOP.busy = false; NSTOP.at = nsClock(); nstopPaint(); });
+  }).catch(() => {
+    if (NSTOP.groups[NSTOP.gi] !== g){ NSTOP.busy = false; nstopLoad(false); return; }
+    NSTOP.busy = false; NSTOP.at = nsClock(); nstopPaint();
+  });
 }
 
 function nstopPick(i){
