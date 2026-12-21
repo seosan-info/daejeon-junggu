@@ -3745,6 +3745,11 @@ function nsDistance(a, b, c, d){
 function nsItems(path, params){
   const q = new URLSearchParams();
   for (const k in params) if (params[k] != null) q.set(k, params[k]);
+  /* TAGO 도시별 API 는 cityCode 가 빠지면 0건이 돌아온다 — 빠졌으면 사이트 도시코드로 채운다 */
+  if (!q.has('cityCode')){
+    const cc = (typeof NS_CITY !== 'undefined' && NS_CITY) ? NS_CITY : ((typeof BM_CITY !== 'undefined' && BM_CITY) ? BM_CITY : '');
+    if (cc) q.set('cityCode', cc);
+  }
   /* 응답 없는 1개 노선이 전체를 붙잡지 않게 4.5초에 끊는다 */
   const ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
   const ms = (path.indexOf('getSttnNoList') >= 0) ? 9000
@@ -3808,7 +3813,7 @@ function nsRouteStops(rid){
       if (o && o.v && Date.now() - o.t < 6 * 3600 * 1000) return Promise.resolve(o.v);
     }
   } catch(e){}
-  return nsItems('BusRouteInfoInqireService/getRouteAcctoThrghSttnList', { routeId:rid, numOfRows:400 })
+  return nsItems('BusRouteInfoInqireService/getRouteAcctoThrghSttnList', { cityCode:(NS_CITY || BM_CITY), routeId:rid, numOfRows:400 })
     .then(list => {
       const v = list.map(s => ({ nodeid:String(s.nodeid || ''), nodenm:String(s.nodenm || ''), nodeord:Number(s.nodeord) || 0 }));
       try { localStorage.setItem(key, JSON.stringify({ t:Date.now(), v:v })); } catch(e){}
