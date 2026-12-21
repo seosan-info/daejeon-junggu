@@ -3794,8 +3794,14 @@ function nsStops(){
   } catch(e){}
   const one = (pg, tryN) => nsItems('BusSttnInfoInqireService/getSttnNoList', { cityCode:NS_CITY, numOfRows:1000, pageNo:pg })
     .catch(e => (tryN > 1 ? new Promise(r => setTimeout(r, 700)).then(() => one(pg, tryN - 1)) : Promise.reject(e)));
-  return Promise.all([one(1, 2), one(2, 2).catch(() => [])]).then(parts => {
-    const v = parts[0].concat(parts[1]).map(s => ({
+  /* 한 페이지 1000건 — 1000건이 꽉 차면 다음 페이지도 이어 받는다(대전 3033곳처럼 2페이지를 넘는 도시) */
+  const all = [];
+  const step = pg => one(pg, 2).then(list => {
+    all.push.apply(all, list || []);
+    return (list && list.length >= 1000 && pg < 6) ? step(pg + 1) : all;
+  });
+  return step(1).then(rows => {
+    const v = rows.map(s => ({
       id: String(s.nodeid || ''), nm: String(s.nodenm || '').trim(), no: String(s.nodeno || ''),
       lat: Number(s.gpslati), lng: Number(s.gpslong)
     })).filter(s => s.id && s.nm && isFinite(s.lat) && isFinite(s.lng));
