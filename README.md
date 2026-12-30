@@ -3,9 +3,9 @@
 대전광역시 중구(법정동 22곳) 생활정보를 한 장에 모은 정적 사이트입니다.
 `seosan-info` 공통 구조(9개 탭 · 2026-12-13 표준: 노란 띠배너 `dealdock` + `HD_APP` 앱 모드, 가로 리스트형 `실시간핫딜`, 구·동 필터 둥근 필 1줄 스크롤)를 따릅니다.
 
-- 주소(개통 예정): `https://seosan-info.github.io/daejeon-junggu/`
+- 주소(개통 예정): `https://today-local.com/daejeon-junggu/`
 - 상단 허브: `/daejeon/?me=1` (대전 통합생활정보)
-- 맨 위 띠배너: `https://seosan-info.github.io/hotdeal/` (`data-hotdeal-topbar="1"`, 앱 모드에서만 `hotdeal/?app=1`)
+- 맨 위 띠배너: `https://today-local.com/hotdeal/` (`data-hotdeal-topbar="1"`, 앱 모드에서만 `hotdeal/?app=1`)
 
 ## 탭과 수록량 (2026-12-13 로컬 빌드 기준)
 
@@ -56,7 +56,7 @@ python3 build/syntax_check.py       # 인라인 JS·data-clinic.js 문법
 - 축제·공연은 2026-12-13 ~ 2027-02-28에 끝나는 일정만 싣는다(2027-03-01 이후 종료 제외).
 - 동별 페이지는 수록 3곳 이상인 법정동만 만들고, 정생·금·무수·구완·목달·침산·어남동은 `/guide/dong/` 통합 현황에 묶는다.
 - 상단 할인정보 링크는 쿠팡 파트너스 활동의 일환으로 수수료를 받을 수 있다.
-- **2026-12-19 `seosan-info/daejeon-junggu` 저장소로 배포했습니다**(`https://seosan-info.github.io/daejeon-junggu/`).
+- **2026-12-19 `seosan-info/daejeon-junggu` 저장소로 배포했습니다**(`https://today-local.com/daejeon-junggu/`).
 
 ## 2MB 경량화 (2026-12-19)
 
